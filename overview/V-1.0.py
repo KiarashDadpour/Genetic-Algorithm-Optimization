@@ -1,6 +1,7 @@
 import random
-
 import numpy as np
+
+np.set_printoptions(precision=15, suppress=False)
 
 chromosome_length = 1
 lower_bound = 0
@@ -134,7 +135,75 @@ def truncation_selection(population, h):
 
 
 
-print(population)
+# print(population)
+# print(calculate_fitness(population))
 
-print(calculate_fitness(population))
-print(truncation_selection(population, 0.5))
+parent_1 = random_selection(population)
+parent_2 = rank_based_selection(population)
+print(parent_1)
+print(parent_2)
+
+def digits_to_np_float_array(digits):
+    """
+    Converts a list of digits (e.g., [1, 2, 4]) into a NumPy array with a single float [0.124].
+    """
+    as_str = '0.' + ''.join(map(str, digits))
+    as_float = float(as_str)
+    return np.array([as_float])
+
+def simple_cross_over(parent_1, parent_2, alfa):
+
+    p1 = [int(d) for d in str(parent_1[0])[2:]]
+    p2 = [int(d) for d in str(parent_2[0])[2:]]
+
+    point = random.randint(1, len(p1))
+    print(point)
+    child_1 = p1[:point]
+    child_2 = p2[:point]
+    ch1 = p1[point:]
+    ch2 = p2[point:]
+    for i in range(len(ch1)):
+        x = (ch1[i] * alfa)
+        child_1.append(int(x))
+    for j in range(len(ch2)):
+        x = (ch2[j] * (1 - alfa))
+        child_2.append(int(x))
+
+    child_1 = digits_to_np_float_array(child_1)
+    child_2 = digits_to_np_float_array(child_2)
+    return child_1, child_2
+
+def simple_arithmetic_cross_over(parent_1, parent_2, alfa):
+    child_1 = [int(d) for d in str(parent_1[0])[2:]]
+    child_2 = [int(d) for d in str(parent_2[0])[2:]]
+
+    point = random.randint(1, len(child_1))
+    x = child_1[point] * alfa
+    child_1[point] = int(x)
+
+    y = child_2[point] * (1 - alfa)
+    child_2[point] = int(y)
+
+    child_1 = digits_to_np_float_array(child_1)
+    child_2 = digits_to_np_float_array(child_2)
+    return child_1, child_2
+
+def whole_arithmetic_cross_over(parent_1, parent_2, alfa):
+    child_1 = [int(d) for d in str(parent_1[0])[2:]]
+    child_2 = [int(d) for d in str(parent_2[0])[2:]]
+
+
+    for i in range(len(child_1)):
+        child_1[i] = int(child_1[i] * alfa)
+
+    for j in range(len(child_2)):
+        child_2[j] = int(child_2[j] * (1 - alfa))
+
+    child_1 = digits_to_np_float_array(child_1)
+    child_2 = digits_to_np_float_array(child_2)
+    return child_1, child_2
+
+
+
+
+print(whole_arithmetic_cross_over(parent_1, parent_2, 0.5))
