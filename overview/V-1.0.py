@@ -3,16 +3,16 @@ import numpy as np
 
 np.set_printoptions(precision=15, suppress=False)
 
-chromosome_length = 1
+chromosome_length = 10
 lower_bound = 0
-upper_bound = 1
+upper_bound = 10
 
-population_size = 7
+population_size = 10
 
 
 def fitness_function(x):
     return 1 / (1 + np.sum(np.square(x)))
-    # return x -1
+
 
 def create_chromosome():
     return np.random.uniform(lower_bound, upper_bound, chromosome_length)
@@ -36,8 +36,8 @@ def calculate_fitness(population):
         res.append(fitness_function(population[i]))
     return res
 
-
 population = initial_population()
+
 # print(population)
 
 def random_selection(population):
@@ -140,8 +140,7 @@ def truncation_selection(population, h):
 
 parent_1 = random_selection(population)
 parent_2 = rank_based_selection(population)
-print(parent_1)
-print(parent_2)
+
 
 def digits_to_np_float_array(digits):
     """
@@ -157,7 +156,6 @@ def simple_cross_over(parent_1, parent_2, alfa):
     p2 = [int(d) for d in str(parent_2[0])[2:]]
 
     point = random.randint(1, len(p1))
-    print(point)
     child_1 = p1[:point]
     child_2 = p2[:point]
     ch1 = p1[point:]
@@ -203,7 +201,39 @@ def whole_arithmetic_cross_over(parent_1, parent_2, alfa):
     child_2 = digits_to_np_float_array(child_2)
     return child_1, child_2
 
+max_generations = 100
+target_fitness = 0.999999
+alfa = 0.5
+generation = 0
+best_fitness = 0
 
+#--------------------------------------------------------------
+best_fitness_history = []
+population_fitness_history = []
+#-------------------------------------------------------------------
 
+while generation < max_generations and best_fitness < target_fitness:
+    #-----------------------------------------
+    fitness_values = calculate_fitness(population)
+    best_fitness = max(fitness_values)
+    best_fitness_history.append(best_fitness)
+    population_fitness_history.append(fitness_values.copy())
+    #-------------------------------
+    print(f"\nGeneration {generation}")
 
-print(whole_arithmetic_cross_over(parent_1, parent_2, 0.5))
+    fitness_values = calculate_fitness(population)
+    best_fitness = max(fitness_values)
+
+    print(f"Best Fitness: {best_fitness:.10f}")
+
+    parent_1 = proportional_selection(population)
+    parent_2 = rank_based_selection(population)
+
+    # child_1, child_2 = whole_arithmetic_cross_over(parent_1, parent_2, alfa) # very fast
+    child_1, child_2 = simple_cross_over(parent_1, parent_2, alfa)
+
+    population = sorted(population, key=fitness_function)  # از بد به خوب
+    population[0] = child_1
+    population[1] = child_2
+
+    generation += 1
