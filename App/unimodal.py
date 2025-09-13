@@ -249,7 +249,7 @@ elif choice == "11":
     fitness_name = "Rosenbrock Function"
     dimension = 30
     lower_bound = -5
-    upper_bound = 5
+    upper_bound = 10
     population_size = dimension
     target_fitness = 0.0001  # حداقل ≈ 0
     def fitness_function(x):
