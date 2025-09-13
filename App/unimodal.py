@@ -119,188 +119,189 @@ def leon(x):
 
 # ----------------- Function Selection -----------------
 print("Select fitness function:")
-print("1: Sphere (n=50, range [-6,6])")
-print("2: Quartic (n=50, range [-1.28,1.28])")
-print("3: Powell Sum (n=50, range [-1,1])")
-print("4: Schwefel 2.20 (n=50, range [-100,100])")
-print("5: Schwefel 2.21 (n=50, range [-100,100])")
-print("6: Step Function (n=50, range [-100,100])")
-print("7: Stepint Function (n=50, range [-5.12,5.12])")
-print("8: Schwefel's Function No.1.2 (n=50, range [-100,100])")
-print("9: Schwefel 2.22 Function (n=50, range [-100,100])")
-print("10: Schwefel 2.23 Function (n=50, range [-10,10])")
-print("11: Rosenbrock Function (n=50, range [-30,30])")
-print("12: Brown Function (n=50, range [-1,4])")
-print("13: Dixon-Price Function (n=50, range [-10,10])")
-print("14: Powell’s Singular Function (n=50, range [-10,10])")
-print("15: Zakharov Function (n=50, range [-5,10])")
-print("16: Xin-She Yang Function (n=50, range [-20,20])")
-print("17: Three-Hump Camel-Back Function (n=2, range [-5,5])")
-print("18: Beale Function (n=2, range [-4.5,4.5])")
-print("19: Booth Function (n=2, range [-10,10])")
-print("20: Brent Function (n=2, range [-10,10])")
-print("21: Matyas Function (n=2, range [-10,10])")
-print("22: Schaffer N. 4 Function (n=2, range [-100,100])")
-print("23: Leon Function (n=2, range [-1.2,1.2])")
+print("1 : Sphere                 [-6, 6]")
+print("2 : Quartic                [-1.28, 1.28]")
+print("3 : Powell Sum             [-1, 1]")
+print("4 : Schwefel 2.20          [-100, 100]")
+print("5 : Schwefel 2.21          [-100, 100]")
+print("6 : Step Function          [-100, 100]")
+print("7 : Stepint Function       [-5.12, 5.12]")
+print("8 : Schwefel No.1.2        [-100, 100]")
+print("9 : Schwefel 2.22          [-100, 100]")
+print("10: Schwefel 2.23          [-10, 10]")
+print("11: Rosenbrock             [-30, 30]")
+print("12: Brown                  [-1, 4]")
+print("13: Dixon-Price            [-10, 10]")
+print("14: Powell's Singular      [-10, 10]")
+print("15: Zakharov               [-5, 10]")
+print("16: Xin-She Yang           [-20, 20]")
+print("17: Three-Hump Camel-Back  [-5, 5]")
+print("18: Beale                  [-4.5, 4.5]")
+print("19: Booth                  [-10, 10]")
+print("20: Brent                  [-10, 10]")
+print("21: Matyas                 [-10, 10]")
+print("22: Schaffer N.4           [-100, 100]")
+print("23: Leon                   [-1.2, 1.2]")
+
 
 
 choice = input("Enter n: ")
 
 if choice == "1":
     fitness_name = "Sphere"
-    dimension = 50
+    dimension = 30
     lower_bound = -6
     upper_bound = 6
     population_size = dimension
-    target_fitness = 0.001  # Sphere حداقل = 0
+    target_fitness = 0.0001  # Sphere حداقل = 0
     def fitness_function(x):
         return -sphere(x)  # بیشینه‌سازی: منفی تابع
 elif choice == "2":
     fitness_name = "Quartic"
-    dimension = 50
+    dimension = 30
     lower_bound = -1.28
     upper_bound = 1.28
     population_size = dimension
-    target_fitness = 0.001  # Quartic حداقل ≈ 0
+    target_fitness = 0.0001  # Quartic حداقل ≈ 0
     def fitness_function(x):
         return -quartic(x)
 elif choice == "3":
     fitness_name = "Powell Sum"
-    dimension = 50
+    dimension = 30
     lower_bound = -1
     upper_bound = 1
     population_size = dimension
-    target_fitness = 0.001  # Powell Sum حداقل ≈ 0
+    target_fitness = 0.0001  # Powell Sum حداقل ≈ 0
     def fitness_function(x):
         return -powell_sum(x)
 
 elif choice == "4":
     fitness_name = "Schwefel 2.20"
-    dimension = 50
+    dimension = 30
     lower_bound = -100
     upper_bound = 100
     population_size = dimension
-    target_fitness = 0.001  # Schwefel 2.20 حداقل ≈ 0
+    target_fitness = 0.0001  # Schwefel 2.20 حداقل ≈ 0
     def fitness_function(x):
         return -schwefel_2_20(x)
 
 elif choice == "5":
     fitness_name = "Schwefel 2.21"
-    dimension = 50
+    dimension = 30
     lower_bound = -100
     upper_bound = 100
     population_size = dimension
-    target_fitness = 0.001  # Schwefel 2.21 حداقل ≈ 0
+    target_fitness = 0.0001  # Schwefel 2.21 حداقل ≈ 0
     def fitness_function(x):
         return -schwefel_2_21(x)
 
 elif choice == "6":
     fitness_name = "Step Function"
-    dimension = 50
+    dimension = 30
     lower_bound = -100
     upper_bound = 100
     population_size = dimension
-    target_fitness = 0.001  # Step Function حداقل ≈ 0
+    target_fitness = 0.0001  # Step Function حداقل ≈ 0
     def fitness_function(x):
         return -step_function(x)
 
 elif choice == "7":
     fitness_name = "Stepint Function"
-    dimension = 50
+    dimension = 30
     lower_bound = -5.12
     upper_bound = 5.12
     population_size = dimension
-    target_fitness = 0.001  # Stepint Function حداقل ≈ 0
+    target_fitness = 0.0001  # Stepint Function حداقل ≈ 0
     def fitness_function(x):
         return -stepint_function(x)
 
 elif choice == "8":
     fitness_name = "Schwefel 1.2 Function"
-    dimension = 50
+    dimension = 30
     lower_bound = -500
     upper_bound = 500
     population_size = dimension
-    target_fitness = 0.001  # Schwefel 1.2 Function حداقل ≈ 0
+    target_fitness = 0.0001  # Schwefel 1.2 Function حداقل ≈ 0
     def fitness_function(x):
         return -schwefel_1_2(x)
 
 elif choice == "9":
     fitness_name = "Schwefel 2.22 Function"
-    dimension = 50
+    dimension = 30
     lower_bound = -100
     upper_bound = 100
     population_size = dimension
-    target_fitness = 0.001  # حداقل ≈ 0
+    target_fitness = 0.0001  # حداقل ≈ 0
     def fitness_function(x):
         return -schwefel_2_22(x)
 
 elif choice == "10":
     fitness_name = "Schwefel 2.23 Function"
-    dimension = 50
+    dimension = 30
     lower_bound = -10
     upper_bound = 10
     population_size = dimension
-    target_fitness = 0.001  # حداقل ≈ 0
+    target_fitness = 0.0001  # حداقل ≈ 0
     def fitness_function(x):
         return -schwefel_2_23(x)
 
 elif choice == "11":
     fitness_name = "Rosenbrock Function"
-    dimension = 50
+    dimension = 30
     lower_bound = -5
     upper_bound = 5
     population_size = dimension
-    target_fitness = 0.001  # حداقل ≈ 0
+    target_fitness = 0.0001  # حداقل ≈ 0
     def fitness_function(x):
         return -rosenbrock(x)
 
 elif choice == "12":
     fitness_name = "Brown Function"
-    dimension = 50
+    dimension = 30
     lower_bound = -1
     upper_bound = 4
     population_size = dimension
-    target_fitness = 0.001  # حداقل تقریبی
+    target_fitness = 0.0001  # حداقل تقریبی
     def fitness_function(x):
         return -brown(x)
 
 elif choice == "13":
     fitness_name = "Dixon-Price Function"
-    dimension = 50
+    dimension = 30
     lower_bound = -10
     upper_bound = 10
     population_size = dimension
-    target_fitness = 0.001  # حداقل تقریبی
+    target_fitness = 0.0001  # حداقل تقریبی
     def fitness_function(x):
         return -dixon_price(x)
 
 elif choice == "14":
     fitness_name = "Powell’s Singular Function"
-    dimension = 50
+    dimension = 30
     lower_bound = -10
     upper_bound = 10
     population_size = dimension
-    target_fitness = 0.001  # حداقل تقریبی
+    target_fitness = 0.0001  # حداقل تقریبی
     def fitness_function(x):
         return -powell_singular(x)
 
 elif choice == "15":
     fitness_name = "Zakharov Function"
-    dimension = 50
+    dimension = 30
     lower_bound = -5
     upper_bound = 10
     population_size = dimension
-    target_fitness = 0.001  # حداقل تقریبی
+    target_fitness = 0.0001  # حداقل تقریبی
     def fitness_function(x):
         return -zakharov(x)
 
 elif choice == "16":
     fitness_name = "Xin-She Yang"
-    dimension = 50
-    lower_bound = -20
-    upper_bound = 20
+    dimension = 30
+    lower_bound = -10
+    upper_bound = 10
     population_size = dimension
-    target_fitness = 0.001  # حداقل تقریبی
+    target_fitness = 0.0001  # حداقل تقریبی
     def fitness_function(x):
         return -xin_she_yang(x)
 
@@ -310,7 +311,7 @@ elif choice == "17":
     lower_bound = -5
     upper_bound = 5
     population_size = 50
-    target_fitness = 0.001
+    target_fitness = 0.0001
     def fitness_function(x):
         return -three_hump_camel_back(x)
 
@@ -320,7 +321,7 @@ elif choice == "18":
     lower_bound = -4.5
     upper_bound = 4.5
     population_size = 50
-    target_fitness = 0.001
+    target_fitness = 0.0001
     def fitness_function(x):
         return -beale(x)
 
@@ -330,7 +331,7 @@ elif choice == "19":
     lower_bound = -10
     upper_bound = 10
     population_size = 50
-    target_fitness = 0.001
+    target_fitness = 0.0001
     def fitness_function(x):
         return -booth(x)
 
@@ -340,7 +341,7 @@ elif choice == "20":
     lower_bound = -10
     upper_bound = 10
     population_size = 50
-    target_fitness = 0.001
+    target_fitness = 0.0001
     def fitness_function(x):
         return -brent(x)
 
@@ -350,7 +351,7 @@ elif choice == "21":
     lower_bound = -10
     upper_bound = 10
     population_size = 50
-    target_fitness = 0.001
+    target_fitness = 0.0001
     def fitness_function(x):
         return -matyas(x)
 
@@ -370,7 +371,7 @@ elif choice == "23":
     lower_bound = -1.2
     upper_bound = 1.2
     population_size = 50
-    target_fitness = 0.001
+    target_fitness = 0.0001
     def fitness_function(x):
         return -leon(x)
 
@@ -446,7 +447,7 @@ def select_parent(population):
         return random_selection(population)
     else:  # 90٪ روش اصلی
         if random.random() < 0.5:
-            return proportional_selection(population)
+            return rank_based_selection(population)
         else:
             return proportional_selection(population)
 
@@ -519,7 +520,7 @@ def run_ga():
 
 # ----------------- Run 20 Times -----------------
 results = []
-for i in range(3):
+for i in range(4):
     print(f"\n--- Run {i+1} ---")
     best_chrom, best_value = run_ga()
     results.append(best_value)
