@@ -159,28 +159,28 @@ def bartels_conn(x):
 
 # ----------------- Function Selection -----------------
 print("Select fitness function:")
-print("24: Schwefel's No.2.26 (n=50, range [-500,500])")
-print("25: Rastrigin Function (n=50, range [-5.12,5.12])")
-print("26: Periodic Function (n=50, range [-10,10])")
-print("27: Qing (n=50, range [-500,500])")
-print("28: Alpine N.1 Function (n=50, range [-10,10])")
-print("29: Ackley Function (n=50, range [-32,32])")
-print("30: Salomon Function (n=50, range [-100,100])")
-print("31: Styblinski-Tang Function (n=50, range [-5,5])")
-print("32: Griewank Function (n=50, range [-100,100])")
-print("33: Xin-She Yang Function N4 (n=50, range [-10,10])")
-print("34: Xin-She Yang N.2 Function (n=50, range [-2π, 2π])")
-print("35: Generalized Penalized Function (n=50, range [-50, 50])")
-print("36: Egg Crate Function (n=2, range [-π, π])")
-print("37: Ackley N.3 Function (n=2, range [-5, 5])")
-print("38: Adjiman Function (n=2, range [-1, 2])")
-print("39: Bird Function (n=2, range [-2*pi, 2*pi])")
-print("40: Six-Hump Camel-Back Function (n=2, range [-5, 5])")
-print("41: Branin's RCOS Function (n=2, range [-5, 10])")
-print("42: Hartman's Function No.1 (n=3, range [0,1])")
-print("43: Hartman's Function No.2 (n=6, range [0,1])")
-print("44: Cross-in-Tray (n=2, range [-10,10])")
-print("45: Bartels Conn (n=2, range [-500,500])")
+print("24: Schwefel's No.2.26         [-500, 500]")
+print("25: Rastrigin                  [-5.12, 5.12]")
+print("26: Periodic                   [-10, 10]")
+print("27: Qing                       [-500, 500]")
+print("28: Alpine N.1                 [-10, 10]")
+print("29: Ackley                     [-32, 32]")
+print("30: Salomon                    [-100, 100]")
+print("31: Styblinski-Tang            [-5, 5]")
+print("32: Griewank                   [-100, 100]")
+print("33: Xin-She Yang N.4           [-10, 10]")
+print("34: Xin-She Yang N.2           [-2π, 2π]")
+print("35: Generalized Penalized      [-50, 50]")
+print("36: Egg Crate                  (n=2, range [-π, π])")
+print("37: Ackley N.3                 (n=2, range [-5, 5])")
+print("38: Adjiman                    (n=2, range [-1, 2])")
+print("39: Bird                       (n=2, range [-2π, 2π])")
+print("40: Six-Hump Camel-Back        (n=2, range [-5, 5])")
+print("41: Branin's RCOS              (n=2, range [-5, 10])")
+print("42: Hartman's  No.1            (n=3, range [0, 1])")
+print("43: Hartman's  No.2            (n=6, range [0, 1])")
+print("44: Cross-in-Tray              (n=2, range [-10, 10])")
+print("45: Bartels Conn               (n=2, range [-500, 500])")
 
 
 
@@ -188,7 +188,7 @@ choice = input("Enter n: ")
 
 if choice == "24":
     fitness_name = "Schwefel's No.2.26"
-    dimension = 50
+    dimension = 30
     lower_bound = -500
     upper_bound = 500
     population_size = 50
@@ -199,7 +199,7 @@ if choice == "24":
 
 elif choice == "25":
     fitness_name = "Rastrigin"
-    dimension = 50
+    dimension = 30
     lower_bound = -5.12
     upper_bound = 5.12
     population_size = 50
@@ -209,7 +209,7 @@ elif choice == "25":
 
 elif choice == "26":
     fitness_name = "Periodic"
-    dimension = 50
+    dimension = 30
     lower_bound = -10
     upper_bound = 10
     population_size = 50
@@ -219,7 +219,7 @@ elif choice == "26":
 
 elif choice == "27":
     fitness_name = "Qing"
-    dimension = 50
+    dimension = 30
     lower_bound = -500
     upper_bound = 500
     population_size = 50
@@ -229,7 +229,7 @@ elif choice == "27":
 
 elif choice == "28":
     fitness_name = "Alpine N.1"
-    dimension = 50
+    dimension = 30
     lower_bound = -10
     upper_bound = 10
     population_size = 50
@@ -239,7 +239,7 @@ elif choice == "28":
 
 elif choice == "29":
     fitness_name = "Ackley"
-    dimension = 50
+    dimension = 30
     lower_bound = -32
     upper_bound = 32
     population_size = 50
@@ -249,7 +249,7 @@ elif choice == "29":
 
 elif choice == "30":
     fitness_name = "Salomon"
-    dimension = 50
+    dimension = 30
     lower_bound = -100
     upper_bound = 100
     population_size = 50
@@ -259,7 +259,7 @@ elif choice == "30":
 
 elif choice == "31":
     fitness_name = "Styblinski-Tang"
-    dimension = 50
+    dimension = 30
     lower_bound = -5
     upper_bound = 5
     population_size = 50
@@ -269,7 +269,7 @@ elif choice == "31":
 
 elif choice == "32":
     fitness_name = "Griewank"
-    dimension = 50
+    dimension = 30
     lower_bound = -100
     upper_bound = 100
     population_size = 50
@@ -279,7 +279,7 @@ elif choice == "32":
 
 elif choice == "33":
     fitness_name = "Xin-She Yang N4"
-    dimension = 50
+    dimension = 30
     lower_bound = -10
     upper_bound = 10
     population_size = 50
@@ -289,7 +289,7 @@ elif choice == "33":
 
 elif choice == "34":
     fitness_name = "Xin-She Yang N.2"
-    dimension = 50
+    dimension = 30
     lower_bound = -2 * np.pi
     upper_bound = 2 * np.pi
     population_size = 50
@@ -299,7 +299,7 @@ elif choice == "34":
 
 elif choice == "35":
     fitness_name = "Generalized Penalized"
-    dimension = 50
+    dimension = 30
     lower_bound = -50
     upper_bound = 50
     population_size = 50
