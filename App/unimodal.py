@@ -218,8 +218,8 @@ elif choice == "7":
 elif choice == "8":
     fitness_name = "Schwefel 1.2 Function"
     dimension = 30
-    lower_bound = -500
-    upper_bound = 500
+    lower_bound = -100
+    upper_bound = 100
     population_size = dimension
     target_fitness = 0.0001  # Schwefel 1.2 Function حداقل ≈ 0
     def fitness_function(x):
